@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кабинет — SMS HUB</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="app">
+<div id="top"></div>
+<main class="wrap">
+  <div class="balance-bar">
+    <div class="balance"><span class="muted small">Баланс</span><b id="balance">—</b></div>
+    <a class="btn btn-ghost btn-sm" href="wallet.html">Пополнить</a>
+  </div>
+  <section class="card order-panel" id="order-panel" hidden></section>
+  <div class="section-head">
+    <h1 class="section-title">Каталог сервисов</h1>
+    <span class="muted small">цены с наценкой сервиса</span>
+  </div>
+  <div class="grid grid-3" id="catalog"></div>
+</main>
+<div id="foot"></div>
+<script src="static/app.js"></script>
+</body>
+</html>

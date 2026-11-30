@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оплата — SMS HUB</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="pay">
+<div id="top"></div>
+<main class="wrap narrow">
+  <div class="card auth-card">
+    <span class="pill">демо-платёж</span>
+    <h1>Оплата счёта</h1>
+    <p class="muted">Демо-режим: реальные деньги не списываются. Нажмите кнопку — баланс пополнится сразу, как после подтверждения в сети.</p>
+    <div class="mock-invoice"><span class="muted small">Счёт</span><b class="mono" id="invoice"></b></div>
+    <p class="muted">Сумма: <b id="invoice-amount"></b></p>
+    <button class="btn btn-primary btn-block" type="button" id="pay-btn">Оплатить (демо)</button>
+    <p class="muted small"><a href="wallet.html">Вернуться в кошелёк</a></p>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="static/app.js"></script>
+</body>
+</html>

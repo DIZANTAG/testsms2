@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Регистрация — SMS HUB</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="register">
+<div id="top"></div>
+<main class="wrap narrow">
+  <div class="card auth-card">
+    <h1>Регистрация</h1>
+    <p class="muted">Только логин и пароль — никакой почты и подтверждений.</p>
+    <form id="register-form" class="form">
+      <label class="field">
+        <span>Логин</span>
+        <input class="input" type="text" name="username" required minlength="3" maxlength="32"
+               pattern="[A-Za-z0-9_.\-]{3,32}" autocomplete="username"
+               autocapitalize="none" spellcheck="false" autofocus>
+        <em class="hint">3–32 символа: латиница, цифры, точка, дефис, подчёркивание</em>
+      </label>
+      <label class="field">
+        <span>Пароль</span>
+        <input class="input" type="password" name="password" required minlength="8" autocomplete="new-password">
+        <em class="hint">Минимум 8 символов</em>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Создать аккаунт</button>
+    </form>
+    <p class="muted small">Уже есть аккаунт? <a href="login.html">Войти</a></p>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="static/app.js"></script>
+</body>
+</html>

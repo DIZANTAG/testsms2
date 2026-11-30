@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Админка — SMS HUB</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="admin">
+<div id="top"></div>
+<main class="wrap">
+  <div class="section-head">
+    <h1 class="section-title">Админка</h1>
+    <button class="btn btn-ghost btn-sm" type="button" id="sync-btn">Синхронизировать каталог</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card"><span class="muted small">Пользователи</span><b id="st-users">—</b></div>
+    <div class="stat-card"><span class="muted small">Заказов сегодня</span><b id="st-orders">—</b></div>
+    <div class="stat-card"><span class="muted small">Кодов получено</span><b id="st-done">—</b></div>
+    <div class="stat-card accent"><span class="muted small">Выручка сегодня</span><b id="st-rev">—</b></div>
+    <div class="stat-card accent"><span class="muted small">Маржа сегодня</span><b id="st-margin">—</b></div>
+    <div class="stat-card"><span class="muted small">Ждут SMS</span><b id="st-wait">—</b></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card">
+      <h3>Наценка</h3>
+      <form class="form" id="settings-form">
+        <label class="field">
+          <span>Наценка к цене поставщика, %</span>
+          <input class="input" type="number" name="markup" min="0" max="1000" step="any"  inputmode="decimal">
+        </label>
+        <label class="field">
+          <span>Минимальная маржа, $</span>
+          <input class="input" type="number" name="min_margin" min="0" max="100" step="any"  inputmode="decimal">
+          <em class="hint">Сколько долларов минимум зарабатывать с активации — например 0.01</em>
+        </label>
+        <button class="btn btn-primary" type="submit">Сохранить</button>
+      </form>
+      <p class="muted small">Цена = закупка × (1 + наценка), но не меньше «закупка + минимальная маржа».
+        Всё в долларах. <span id="example"></span></p>
+    </div>
+
+    <div class="card">
+      <h3>Экономика</h3>
+            <div class="kv"><span>Средний чек</span><b id="st-avg">—</b></div>
+      <div class="kv"><span>Конверсия в код</span><b id="st-conv">—</b></div>
+      <div class="kv"><span>Балансы клиентов</span><b id="st-bal">—</b></div>
+            <p class="muted small">Балансы клиентов — это ваши обязательства: деньги получены, услуги ещё не оказаны.</p>
+    </div>
+  </div>
+
+  <h2 class="section-title">Сервисы</h2>
+  <div class="card table-wrap">
+    <table class="table">
+      <thead><tr><th>Сервис</th><th>Поставщик</th><th>Цена</th><th>Маржа</th><th>Свободно</th><th>Наценка</th><th>Вкл.</th><th></th></tr></thead>
+      <tbody id="services"></tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title">Последние заказы</h2>
+  <div class="card table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>Клиент</th><th>Сервис</th><th>Номер</th><th>Цена</th><th>Себест.</th><th>Статус</th><th>Когда</th></tr></thead><tbody id="orders"></tbody>
+    </table>
+  </div>
+
+  <h2 class="section-title">Клиенты</h2>
+  <div class="card table-wrap">
+    <table class="table">
+      <thead><tr><th>#</th><th>Логин</th><th>Роль</th><th>Баланс</th><th>Регистрация</th><th>Изменить баланс</th></tr></thead><tbody id="users"></tbody>
+    </table>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вход — SMS HUB</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="login">
+<div id="top"></div>
+<main class="wrap narrow">
+  <div class="card auth-card">
+    <h1>Вход</h1>
+    <p class="muted">Войдите, чтобы получить номер и забрать код.</p>
+    <form id="login-form" class="form">
+            <label class="field">
+        <span>Логин</span>
+        <input class="input" type="text" name="username" required autocomplete="username"
+               autocapitalize="none" spellcheck="false" autofocus>
+      </label>
+      <label class="field">
+        <span>Пароль</span>
+        <input class="input" type="password" name="password" required autocomplete="current-password">
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">Войти</button>
+    </form>
+    <p class="muted small">Демо-админ: <code>admin</code> / <code>admin12345</code></p>
+    <p class="muted small">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+  </div>
+</main>
+<div id="foot"></div>
+<script src="static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Баланс — SMS HUB</title>
+<link rel="stylesheet" href="static/app.css">
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+</head>
+<body data-page="wallet">
+<div id="top"></div>
+<main class="wrap">
+  <div class="section-head">
+    <h1 class="section-title">Баланс</h1>
+    <a class="btn btn-ghost btn-sm" href="app.html">В каталог</a>
+  </div>
+  <div class="grid grid-2">
+    <div class="card">
+      <span class="muted small">Доступно</span>
+      <div class="balance-big" id="balance-big">—</div>
+      <form class="form" id="topup-form">
+        <div class="pay-methods">
+          <label class="pay-method"><input type="radio" name="provider" value="cryptobot" checked><span>CryptoBot</span></label>
+          <label class="pay-method"><input type="radio" name="provider" value="xrocket"><span>xRocket</span></label>
+        </div>
+        <label class="field">
+          <span>Сумма пополнения, $</span>
+          <input class="input" type="number" name="amount" id="topup-amount" step="any" required inputmode="decimal">
+        </label>
+        <div class="chips">
+          <button class="chip" type="button" data-amount="5">$5</button>
+          <button class="chip" type="button" data-amount="10">$10</button>
+          <button class="chip" type="button" data-amount="25">$25</button>
+          <button class="chip" type="button" data-amount="50">$50</button>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Пополнить</button>
+        <p class="muted small">Оплата в USDT, 1 USDT = $1. Минимум $<span data-min-topup>5</span>.</p>
+      </form>
+    </div>
+    <div class="card">
+      <h3>Как это работает</h3>
+      <ol class="steps-list">
+        <li>Выбираете способ оплаты и сумму.</li>
+        <li>Оплачиваете счёт в USDT — баланс зачисляется автоматически.</li>
+        <li>Тратите на любые сервисы каталога.</li>
+      </ol>
+      <p class="muted small">Если баланс не пришёл за пару минут — напишите в поддержку <span data-support></span>, зачислим вручную.</p>
+      <p class="muted small"><a href="password.html">Сменить пароль</a></p>
+    </div>
+  </div>
+  <h2 class="section-title">Пополнения</h2>
+  <div id="topups"></div>
+  <h2 class="section-title">Операции</h2>
+  <div id="txns"></div>
+</main>
+<div id="foot"></div>
+<script src="static/app.js"></script>
+</body>
+</html>
